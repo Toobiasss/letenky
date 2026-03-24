@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levné letenky ✈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="site-header">
+    <div class="logo">✈ letenky<span class="logo-accent">.app</span></div>
+    <div class="tagline">Najdi nejlevnější termín. Leť lépe.</div>
+  </header>
+
+  <main class="container">
+
+    <!-- Search box -->
+    <section class="search-section">
+      <div class="search-card">
+        <div class="search-grid">
+          <div class="field">
+            <label>Odkud</label>
+            <input id="origin" type="text" value="PRG" placeholder="PRG, BRQ, OSR..." maxlength="3" />
+          </div>
+          <div class="swap-btn" onclick="swapAirports()">⇄</div>
+          <div class="field">
+            <label>Kam</label>
+            <input id="dest" type="text" placeholder="Porto, OPO, Řím..." />
+          </div>
+          <div class="field">
+            <label>Pobyt</label>
+            <select id="dur">
+              <option value="3">3 noci</option>
+              <option value="5" selected>5 nocí</option>
+              <option value="7">7 nocí</option>
+              <option value="10">10 nocí</option>
+              <option value="14">14 nocí</option>
+            </select>
+          </div>
+          <button class="btn-search" onclick="search()">
+            <span>Hledat</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+        </div>
+
+        <div class="month-section">
+          <span class="month-label">Vyberte měsíce:</span>
+          <div class="month-chips" id="monthChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="resultsSection" class="results-section" style="display:none"></section>
+
+    <!-- Chat -->
+    <section id="chatSection" class="chat-section" style="display:none">
+      <div class="chat-card">
+        <div class="chat-header">
+          <div class="chat-icon">🤖</div>
+          <div>
+            <div class="chat-title">AI průvodce destinací</div>
+            <div class="chat-subtitle" id="chatSubtitle"></div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="quick-questions" id="quickQuestions"></div>
+        <div class="chat-input-wrap">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Zeptej se na cokoliv…" onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="btn-send" onclick="sendChat()">→</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/iata.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
